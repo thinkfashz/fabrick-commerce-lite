@@ -1,0 +1,317 @@
+/* Aura performance overrides: phone-first, low-paint motion */
+:root {
+  --motion-fast: 160ms cubic-bezier(.2,.8,.2,1);
+  --motion-med: 260ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* Disable heavy full-screen animated/blurred backgrounds that can lag Android WebView. */
+body {
+  background:
+    radial-gradient(circle at 16% 10%, rgba(248,195,214,.52), transparent 22rem),
+    radial-gradient(circle at 86% 12%, rgba(255,226,188,.44), transparent 20rem),
+    linear-gradient(135deg, #fff8f5 0%, #fff1f6 58%, #fffaf1 100%) !important;
+}
+body::before,
+body::after,
+.animated-bg,
+.animated-bg span {
+  display: none !important;
+  animation: none !important;
+  filter: none !important;
+}
+
+/* Loader fallback: never block page if Alpine/CDN is slow. */
+.page-loader.is-hidden { display: none !important; opacity: 0 !important; pointer-events: none !important; }
+.page-loader { background: linear-gradient(135deg,#fff8f5,#ffe4ee,#fff) !important; }
+.page-loader::before,
+.page-loader::after { display:none !important; animation:none !important; filter:none !important; }
+.loader-shell { backdrop-filter:none !important; background:rgba(255,255,255,.86) !important; box-shadow:0 16px 42px rgba(113,58,80,.13) !important; }
+.loader-polish { animation:none !important; box-shadow:inset .8rem 0 1.1rem rgba(255,255,255,.2),0 16px 34px rgba(157,49,93,.22) !important; }
+.loader-fill { animation:none !important; transform:scaleX(1) !important; }
+.loader-brush { animation:none !important; width:4rem !important; opacity:.78; }
+.loader-progress span { animation:loaderBar .72s cubic-bezier(.2,.8,.2,1) forwards !important; }
+
+/* Reduce expensive blur/backdrop effects while keeping premium glass look. */
+.nav,
+.lux-card,
+.product-card,
+.admin-tile,
+.summary-card,
+.kpi-card,
+.workflow-steps div,
+.cart-drawer,
+.drawer-backdrop,
+.image-credit {
+  backdrop-filter: none !important;
+}
+.nav { background:rgba(255,255,255,.84) !important; box-shadow:0 10px 28px rgba(113,58,80,.09) !important; }
+.lux-card,
+.product-card,
+.admin-tile,
+.summary-card,
+.kpi-card { box-shadow:0 14px 38px rgba(113,58,80,.10) !important; }
+
+/* Keep interaction, remove infinite/repaint-heavy animations. */
+.nav,
+.floating-cart,
+.nail-one,
+.nail-two,
+.nail-three,
+.polish-bottle.interactive,
+.interactive-studio::before,
+.sparkles i,
+.brand-mark::after,
+.loader-brand-mark::after {
+  animation: none !important;
+}
+.sparkles { display:none !important; }
+.interactive-studio::before { display:none !important; }
+.polish-bottle.interactive { will-change: transform; transition: transform var(--motion-med), filter var(--motion-fast) !important; }
+.polish-bottle.interactive.pouring .drop { animation: polishDrop .75s ease-out 1 !important; }
+.polish-bottle.interactive.pouring .brush-stroke { animation: paintStroke .85s ease-out 1 !important; }
+.nail { transition: transform var(--motion-fast), filter var(--motion-fast), box-shadow var(--motion-fast) !important; }
+.nail:hover, .nail:focus-visible { transform:translateY(-.3rem) scale(1.025) !important; }
+.product-card:hover,
+.lux-card:hover,
+.admin-tile:hover,
+.pain-card:hover { transform:translateY(-2px) !important; box-shadow:0 16px 42px rgba(113,58,80,.12) !important; }
+.product-card:hover .product-image.real img { transform:scale(1.018) !important; }
+
+/* Principal visual polish: cleaner hero, less paint, better hierarchy. */
+.hero-grid { gap:clamp(1.2rem,3vw,2rem) !important; }
+.hero-title { max-width: 11ch; text-wrap: balance; }
+.hero-copy { max-width: 42rem; }
+.hero-visual {
+  min-height: 27rem !important;
+  background:
+    radial-gradient(circle at 58% 34%, rgba(255,255,255,.86), transparent 10rem),
+    linear-gradient(145deg, #fff 0%, #ffe7f0 54%, #f6cfda 100%) !important;
+}
+.hero-visual::after { border-color:rgba(255,255,255,.55) !important; }
+.orbit { opacity:.42; }
+.studio-label { box-shadow:0 8px 20px rgba(113,58,80,.08) !important; background:rgba(255,255,255,.82) !important; }
+
+/* Checkout button: premium motion without infinite pulse. */
+.checkout-glow {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  box-shadow:0 14px 30px rgba(157,49,93,.22) !important;
+  transform:translateZ(0);
+}
+.checkout-glow::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(115deg, rgba(255,255,255,.0) 0%, rgba(255,255,255,.34) 46%, rgba(255,255,255,0) 65%);
+  transform:translateX(-115%);
+  transition:transform 420ms cubic-bezier(.2,.8,.2,1);
+}
+.checkout-glow:hover::before,
+.checkout-glow:focus-visible::before { transform:translateX(115%); }
+.checkout-glow:hover,
+.checkout-glow:focus-visible { transform:translateY(-2px) translateZ(0); box-shadow:0 18px 38px rgba(157,49,93,.26) !important; }
+.checkout-glow:active { transform:translateY(0) scale(.99); }
+
+/* Cart/checkout readability and touch comfort. */
+.summary-card { background:rgba(255,255,255,.88) !important; }
+.cart-row { animation:none !important; background:rgba(255,255,255,.86) !important; }
+.qty-control button { transition:background var(--motion-fast), transform var(--motion-fast); }
+.qty-control button:active { transform:scale(.94); }
+.input { background:rgba(255,255,255,.92) !important; }
+
+@media (max-width: 780px) {
+  .hero-title { max-width: 100%; font-size:clamp(2.35rem, 12vw, 4rem); }
+  .hero-visual { min-height:23.5rem !important; }
+  .polish-bottle { width:6.7rem !important; height:12.5rem !important; }
+  .nail-studio { transform:rotate(-5deg) scale(.88) !important; right:.35rem !important; bottom:6.3rem !important; }
+  .color-controls { padding:.55rem !important; }
+  .studio-label.bottom { bottom:4.7rem !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+
+
+/* Product detail modal + touch motion */
+.product-tap {
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.product-tap:focus-visible {
+  outline:3px solid rgba(217,95,141,.28);
+  outline-offset:4px;
+}
+.press-motion {
+  transform:translateZ(0);
+  transition:transform 150ms cubic-bezier(.2,.8,.2,1), box-shadow 150ms cubic-bezier(.2,.8,.2,1), filter 150ms ease !important;
+}
+.press-motion:active {
+  transform:scale(.965) translateZ(0) !important;
+  filter:saturate(1.08);
+}
+.product-card.product-tap:active {
+  transform:scale(.985) translateY(0) !important;
+}
+.detail-btn {
+  min-height:2.25rem !important;
+  padding:.52rem .72rem !important;
+  font-size:.82rem;
+}
+.detail-backdrop {
+  z-index:70 !important;
+  background:rgba(52,36,43,.34) !important;
+}
+.product-detail-modal {
+  position:fixed;
+  left:50%;
+  top:50%;
+  z-index:80;
+  width:min(31rem, calc(100vw - 1.25rem));
+  max-height:min(88vh, 44rem);
+  overflow:auto;
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:1.75rem;
+  background:#fffafc;
+  box-shadow:0 24px 78px rgba(52,36,43,.24);
+}
+.detail-hero {
+  position:relative;
+  height:14rem;
+  overflow:hidden;
+  background:linear-gradient(135deg,#fff0f6,#fff8f5);
+}
+.detail-hero img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.detail-hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(52,36,43,.44));
+  pointer-events:none;
+}
+.detail-close {
+  position:absolute;
+  right:.85rem;
+  top:.85rem;
+  z-index:2;
+  width:2.45rem;
+  height:2.45rem;
+  border:0;
+  border-radius:999px;
+  background:rgba(255,255,255,.9);
+  color:var(--rose-dark);
+  font-size:1.55rem;
+  font-weight:900;
+  box-shadow:0 10px 24px rgba(52,36,43,.16);
+}
+.detail-body { padding:1.2rem; }
+.detail-body h2 {
+  margin:.45rem 0 0;
+  font-size:clamp(1.75rem,8vw,2.45rem);
+  line-height:.98;
+  letter-spacing:-.055em;
+  font-weight:950;
+  color:#2f2028;
+}
+.detail-tone {
+  margin:.55rem 0 0;
+  color:var(--rose-dark);
+  font-weight:900;
+}
+.detail-copy {
+  margin:.9rem 0 0;
+  color:var(--muted);
+  line-height:1.65;
+}
+.detail-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.75rem;
+  margin-top:1rem;
+}
+.detail-grid div,
+.detail-includes {
+  border:1px solid var(--line);
+  border-radius:1.1rem;
+  background:rgba(255,255,255,.78);
+  padding:.85rem;
+}
+.detail-grid span {
+  display:block;
+  color:var(--muted);
+  font-size:.78rem;
+  font-weight:850;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+}
+.detail-grid strong {
+  display:block;
+  margin-top:.22rem;
+  color:var(--rose-dark);
+  font-size:1.1rem;
+}
+.detail-includes { margin-top:.85rem; }
+.detail-includes h3 {
+  margin:0 0 .65rem;
+  font-size:1rem;
+  font-weight:950;
+  color:#2f2028;
+}
+.detail-includes ul {
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:.52rem;
+}
+.detail-includes li {
+  position:relative;
+  padding-left:1.55rem;
+  color:var(--muted);
+  line-height:1.45;
+  font-size:.92rem;
+}
+.detail-includes li::before {
+  content:"✓";
+  position:absolute;
+  left:0;
+  top:.05rem;
+  width:1rem;
+  height:1rem;
+  display:grid;
+  place-items:center;
+  border-radius:999px;
+  background:rgba(217,95,141,.14);
+  color:var(--rose-dark);
+  font-size:.68rem;
+  font-weight:950;
+}
+.detail-actions {
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  gap:.65rem;
+  margin-top:1rem;
+}
+.is-sending {
+  pointer-events:none;
+  animation:sendTap .72s ease-in-out infinite !important;
+}
+@keyframes sendTap {
+  0%,100% { transform:translateY(0) scale(1); }
+  50% { transform:translateY(-1px) scale(.985); }
+}
+@media (max-width: 520px) {
+  .product-detail-modal { width:calc(100vw - .85rem); border-radius:1.35rem; }
+  .detail-hero { height:12rem; }
+  .detail-actions { grid-template-columns:1fr; }
+  .detail-grid { grid-template-columns:1fr; }
+  .product-card .flex.gap-2 { flex-wrap:wrap; justify-content:flex-end; }
+}

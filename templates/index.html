@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#bd2f66">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dharynails">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/icon.svg">
+  <title>{{ brand.name }} · Manicure, pedicure y cursos en Talca</title>
+  <meta name="description" content="Reserva manicure, pedicure, uñas polygel y cursos en Talca. Vitrina premium con agenda, productos, WhatsApp e Instagram.">
+  <link rel="stylesheet" href="/static/css/styles.css?v=dharynails-v6">
+</head>
+<body data-whatsapp="{{ whatsapp_number }}" data-whatsapp-base="{{ whatsapp_base }}" data-whatsapp-ready="{{ 'true' if whatsapp_ready else 'false' }}" data-initial-section="{{ initial_section|default('') }}">
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+  <div class="soft-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="topbar app-shell">
+    <a class="brand" href="/"><span class="brand__mark">D</span><span><strong>{{ brand.name }}</strong><small>{{ brand.city }}</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="/servicios">Servicios</a><a href="/agenda">Agenda</a><a href="/productos">Productos</a><a href="/cursos">Cursos</a><a href="/contacto">Contacto</a><a href="/admin.html">Admin</a>
+    </nav>
+    <button class="cart-nav" id="cartNav" type="button" aria-controls="carrito" aria-expanded="false"><span class="cart-nav__icon">🛍</span><span class="cart-nav__label">Bolsa</span><strong id="cartCountTop" aria-label="Productos en carrito">0</strong></button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero section-pad">
+      <div class="hero__copy reveal">
+        <p class="eyebrow">Beauty studio premium · Talca</p>
+        <div class="hero-proof" aria-label="Reputación del estudio"><span>{{ brand.google_rating }} ★ Google</span><span>{{ brand.google_reviews }} opiniones</span><span>{{ brand.followers }} seguidores</span></div>
+        <h1>{{ texts.hero_title }}</h1>
+        <p class="lead">{{ texts.hero_lead }}</p>
+        <div class="hero-services" aria-label="Servicios destacados"><span>Manicure desde $22.000</span><span>Pedicure desde $27.000</span><span>Polygel / extensión</span></div>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="/agenda">Agendar ahora</a>
+          <a class="btn btn-whatsapp" href="{{ whatsapp_base }}?text=Hola%20Dharynails%2C%20quiero%20agendar%20una%20hora." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-soft" href="{{ brand.instagram_url }}" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn btn-soft" href="/servicios">Servicios</a>
+        </div>
+        <div class="trust-row compact-trust">
+          <span>{{ brand.city }}</span>
+          <span>{{ brand.hours }}</span>
+        </div>
+      </div>
+      <div class="hero__card reveal">
+        <div class="phone-card native-card">
+          <div class="studio-photo"></div>
+          <div class="polish-icon"><i></i></div>
+          <p class="card-kicker">Disponible hoy</p>
+          <h2>{{ services[0].name }}</h2>
+          <p>{{ services[0].price_label }} · agenda directa por WhatsApp con fecha y hora.</p>
+          <a class="btn btn-primary" href="/agenda" data-service-jump="{{ services[0].name }}">Reservar este servicio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad compact home-shop-grid" id="tienda-premium">
+      <div class="section-head reveal"><p class="eyebrow">Experiencia tipo app</p><h2>Todo lo importante separado y fácil de comprar.</h2><p>Agenda, servicios, productos y contacto están organizados como una tienda premium móvil.</p></div>
+      <div class="app-option-grid">
+        <a class="app-option-card app-option-card--primary" href="/agenda"><span>◷</span><strong>Agendar hora</strong><small>Fecha, servicio y WhatsApp listo</small></a>
+        <a class="app-option-card" href="/servicios"><span>✦</span><strong>Servicios</strong><small>Precios claros y reserva directa</small></a>
+        <a class="app-option-card" href="/productos"><span>◈</span><strong>Tienda</strong><small>Productos con bolsa superior</small></a>
+        <a class="app-option-card" href="/contacto"><span>☎</span><strong>Contacto</strong><small>WhatsApp, Instagram y ubicación</small></a>
+      </div>
+    </section>
+
+    <section class="section-pad compact" id="confianza">
+      <div class="section-head reveal"><p class="eyebrow">Confianza local</p><h2>Reputación real para decidir rápido.</h2></div>
+      <div class="trust-grid">
+        <article><strong>{{ brand.followers }}</strong><span>Seguidores en Instagram</span></article>
+        <article><strong>{{ brand.google_rating }} ★</strong><span>Google · {{ brand.google_reviews }} opiniones</span></article>
+        <article><strong>10:00–19:00</strong><span>{{ brand.hours }}</span></article>
+        <article><strong>Pro</strong><span>Pedicure, polygel, manicure y cursos</span></article>
+      </div>
+      <a class="btn btn-soft instagram-btn" href="{{ brand.instagram_url }}" target="_blank" rel="noopener">Ver Instagram @{{ brand.instagram }}</a>
+    </section>
+
+    <section class="section-pad compact" id="servicios">
+      <div class="section-head reveal"><p class="eyebrow">Servicios y precios</p><h2>Elige servicio, mira precio y reserva sin vueltas.</h2><p>Valores desde, duración configurable y mensaje listo para WhatsApp.</p><input class="filter-input" name="q" placeholder="Filtrar servicios..." hx-get="/api/services" hx-trigger="input changed delay:250ms" hx-target="#servicesList"></div>
+      <div class="cards service-grid" id="servicesList" hx-get="/api/services" hx-trigger="load" hx-target="#servicesList">
+        {% for service in services %}
+        <article class="service-card reveal">
+          <div class="service-card__image"><img src="{{ service.image }}" alt="{{ service.name }}" loading="lazy"></div>
+          <div class="service-card__body">
+            <span class="pill">{{ service.badge }}</span><h3>{{ service.name }}</h3><p>{{ service.description }}</p>
+            <div class="price-line"><strong>{{ service.price_label }}</strong><small>{{ service.duration }}</small></div>
+            <div class="card-actions"><a class="btn btn-small" href="/agenda" data-service-jump="{{ service.name }}">Reservar este servicio</a><a class="btn btn-mini-wa" href="{{ whatsapp_base }}?text=Hola%20Dharynails%2C%20quiero%20consultar%20por%20{{ service.name|urlencode }}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="section-pad split nail-lab" id="disenos">
+      <div class="panel reveal"><p class="eyebrow">Animación de pintado</p><h2>Prueba un color y agenda ese diseño.</h2><p>Toca un tono. Las uñas cambian suavemente y el comentario de agenda queda preparado.</p><p id="chosenColorText" class="chosen-text">Elegiste: rosa bebé</p><a class="btn btn-primary" href="/agenda" id="bookDesign">Agendar este diseño</a></div>
+      <div class="nail-preview reveal" aria-label="Selector visual de uñas">
+        <div class="polish-bottle"><span></span><i></i></div>
+        <div class="nails" id="nailsPreview"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="color-palette">
+          <button data-color="#d9a596" data-label="nude" style="--sw:#d9a596"></button>
+          <button data-color="#f8b6cf" data-label="rosa bebé" style="--sw:#f8b6cf"></button>
+          <button data-color="#fffaf2" data-label="blanco perla" style="--sw:#fffaf2"></button>
+          <button data-color="#9b102f" data-label="rojo elegante" style="--sw:#9b102f"></button>
+          <button data-color="linear-gradient(135deg,#fffaf2 0 55%,#f8b6cf 56%)" data-label="french" style="--sw:#fffaf2"></button>
+          <button data-color="linear-gradient(135deg,#f8b6cf,#d5a64f,#fffaf2)" data-label="glitter" style="--sw:#d5a64f"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad reservation" id="agenda">
+      <div class="panel reveal"><p class="eyebrow">Agenda visual</p><h2>Reserva por fecha y bloque horario.</h2><p>La reserva queda guardada en JSON local para seguimiento y también abre WhatsApp.</p></div>
+      <form class="booking reveal" id="bookingForm" hx-post="/api/bookings" hx-target="#bookingSummary" hx-swap="innerHTML">
+        <label>Servicio<select name="service" id="serviceSelect" required>{% for service in services %}<option value="{{ service.name }}">{{ service.name }} · {{ service.price_label }}</option>{% endfor %}</select></label>
+        <label>Fecha<input type="date" name="date" id="dateInput" required></label>
+        <fieldset class="time-field"><legend>Bloque horario</legend><div class="time-grid" id="timeGrid"><button type="button" data-time="10:00">10:00</button><button type="button" data-time="11:00">11:00</button><button type="button" data-time="12:00">12:00</button><button type="button" data-time="14:00">14:00</button><button type="button" data-time="15:00">15:00</button><button type="button" data-time="16:00">16:00</button><button type="button" data-time="17:00">17:00</button><button type="button" data-time="18:00">18:00</button></div><input type="hidden" name="time" id="timeInput" required></fieldset>
+        <label>Nombre<input name="name" required minlength="2" placeholder="Tu nombre"></label>
+        <label>Teléfono<input name="phone" required minlength="5" placeholder="+56 9..."></label>
+        <label>Comentario<textarea name="notes" id="notesInput" rows="3" placeholder="Diseño, retiro, color, dudas..."></textarea></label>
+        <button class="btn btn-primary" type="submit">Enviar reserva por WhatsApp</button><a class="whatsapp-link" id="whatsappLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a><div id="bookingSummary" class="booking-summary" hx-get="/api/business" hx-trigger="load" hx-target="#bookingSummary"></div>
+      </form>
+    </section>
+
+    <section class="section-pad compact" id="productos">
+      <div class="section-head reveal"><p class="eyebrow">Productos</p><h2>Cuidado de uñas para sumar al pedido.</h2><p>Mini tienda sin pago online: carrito y consulta por WhatsApp.</p><input class="filter-input" name="q" placeholder="Filtrar productos..." hx-get="/api/products" hx-trigger="input changed delay:250ms" hx-target="#productsList"></div>
+      <div class="product-row" id="productsList" hx-get="/api/products" hx-trigger="load" hx-target="#productsList">
+        {% for product in products %}<article class="product-card reveal"><h3>{{ product.name }}</h3><p>{{ product.description }}</p><strong>{{ product.price_label }}</strong><small>Stock: {{ product.stock|default('consultar') }}</small><button class="btn btn-small add-btn" data-id="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.price }}" data-price-label="{{ product.price_label }}">Agregar</button></article>{% endfor %}
+      </div>
+    </section>
+
+    <section class="section-pad compact" id="cursos">
+      <div class="section-head reveal"><p class="eyebrow">Cursos y certificaciones</p><h2>Aprende técnicas profesionales con certificación.</h2></div>
+      <div class="course-grid">{% for course in courses %}<article class="course-card reveal"><span class="pill">{{ course.spots }}</span><h3>{{ course.name }}</h3><p>{{ course.description }}</p><a class="btn btn-small" href="{{ whatsapp_base }}?text=Hola%20Dharynails%2C%20quiero%20informaci%C3%B3n%20sobre%20{{ course.name|urlencode }}." target="_blank" rel="noopener">Consultar por WhatsApp</a></article>{% endfor %}</div>
+    </section>
+
+    <section class="section-pad compact" id="resenas"><div class="section-head reveal"><p class="eyebrow">Reseñas</p><h2>Prueba social para vender confianza.</h2></div><div class="testimonial-grid">{% for item in testimonials %}<article class="testimonial-card reveal"><p>“{{ item.text }}”</p><strong>{{ item.name }}</strong></article>{% endfor %}</div></section>
+
+    <section class="section-pad contact" id="contacto"><div class="panel reveal"><p class="eyebrow">Contacto</p><h2>{{ brand.name }}</h2><p>{{ brand.address }}</p><p>{{ brand.hours }}</p>{% if not whatsapp_ready %}<p class="config-note">WhatsApp abre el selector con mensaje listo. Configura el número real desde el admin para abrir chat directo.</p>{% endif %}<div class="hero__actions"><a class="btn btn-primary" href="{{ whatsapp_base }}?text=Hola%20Dharynails%2C%20quiero%20agendar%20una%20hora." target="_blank" rel="noopener">Agendar por WhatsApp</a><a class="btn btn-soft" href="{{ brand.instagram_url }}" target="_blank" rel="noopener">Instagram</a><a class="btn btn-soft" href="{{ brand.maps_url }}" target="_blank" rel="noopener">Cómo llegar</a></div></div></section>
+
+    <aside class="cart-panel" id="carrito" aria-live="polite"><div class="cart-panel__head"><div><strong>Tu bolsa</strong><span class="cart-status" id="cartCount">Vacía</span></div><button type="button" class="cart-close" id="cartClose" aria-label="Cerrar carrito">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-total"><span>Total estimado</span><strong id="cartTotal">$0</strong></div><a class="btn btn-primary dock-whatsapp" href="/agenda">Reservar servicio</a><button class="btn btn-soft" id="sendProducts">Enviar pedido</button><button class="btn btn-soft" id="clearCart">Vaciar bolsa</button></aside>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal"><a href="/" data-tab="/"><span class="tab-icon">⌂</span><span>Inicio</span></a><a href="/servicios" data-tab="/servicios"><span class="tab-icon">✦</span><span>Servicios</span></a><a href="/agenda" data-tab="/agenda"><span class="tab-icon">◷</span><span>Agenda</span></a><a href="/productos" data-tab="/productos"><span class="tab-icon">◈</span><span>Tienda</span></a><a href="/contacto" data-tab="/contacto"><span class="tab-icon">☎</span><span>Contacto</span></a></nav>
+  <footer class="footer"><strong>{{ brand.name }}</strong><span>{{ brand.tagline }}</span><span>Admin protegido en /admin.html · Datos editables en JSON local.</span></footer>
+  <script src="/static/js/htmx-lite.js?v=dharynails-v2"></script>
+  <script src="/static/js/app.js?v=dharynails-v6"></script>
+</body>
+</html>

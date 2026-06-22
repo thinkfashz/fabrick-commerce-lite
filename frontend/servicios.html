@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es" x-data="productosPage()" x-init="init()" class="page-reveal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicios · Aura Nails Studio</title>
+  <meta name="description" content="Servicios de manicure, pedicure, nail art, esmaltado y cuidado de uñas con reserva preparada por WhatsApp.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="/css/style.css?v=aura-detail-20260606">
+  <link rel="stylesheet" href="/css/performance-overrides.css?v=aura-detail-20260606">
+</head>
+<body>
+  <header class="nav" :class="navOpen ? 'is-open' : ''">
+    <a href="/" class="brand" @click="closeNav()"><span class="brand-mark">A</span><span>Aura Nails Studio</span></a>
+    <button class="nav-toggle" @click="navOpen = !navOpen" :aria-expanded="navOpen.toString()" aria-controls="main-navigation" aria-label="Abrir navegación"><span></span><span></span><span></span></button>
+    <nav id="main-navigation" class="nav-links" :class="navOpen ? 'is-open' : ''"><a href="/" @click="closeNav()">Inicio</a><a href="/servicios.html" @click="closeNav()">Servicios</a><a href="/productos.html" @click="closeNav()">Colección</a><button class="cart-nav" @click="openCart(); closeNav()">Carrito <span x-text="count"></span></button><a href="/contacto.html" @click="closeNav()">Contacto</a><a href="/admin.html" @click="closeNav()">Admin</a></nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 pb-16 pt-8">
+    <section class="split-hero">
+      <div>
+        <p class="badge">Carta de servicios</p>
+        <h1 class="section-title mt-4">Agenda manicure, pedicure y nail art con claridad.</h1>
+        <p class="hero-copy mt-5 max-w-2xl">Cada servicio se presenta como una experiencia: qué incluye, para quién es, precio en CLP y complemento recomendado. La clienta puede agregarlo al carrito y dejar su horario ideal en el checkout.</p>
+        <div class="mt-7 flex flex-wrap gap-3"><a href="/productos.html" class="btn-primary">Elegir servicio</a><a href="/carrito.html" class="btn-secondary">Ir al checkout</a></div>
+      </div>
+      <div class="lux-card service-card-big">
+        <span class="badge">Flujo premium</span>
+        <ol class="service-steps mt-5">
+          <li><strong>1</strong><span>Elige servicio, tono o pack.</span></li>
+          <li><strong>2</strong><span>Agrega cuidado extra o esmalte.</span></li>
+          <li><strong>3</strong><span>Completa nombre, WhatsApp, comuna y horario.</span></li>
+          <li><strong>4</strong><span>Envía resumen y confirma la reserva.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="mt-12 grid gap-4 md:grid-cols-3">
+      <article class="lux-card service-tile"><p class="product-meta">Manicure</p><h2>Manicure rusa / tradicional</h2><p>Base limpia, preparación de cutícula, esmaltado y terminación brillante.</p><a href="/productos.html" class="btn-small">Ver opciones</a></article>
+      <article class="lux-card service-tile"><p class="product-meta">Nail art</p><h2>Diseños, francés y tendencia</h2><p>Looks personalizados, tonos de temporada, detalles minimalistas o full glam.</p><a href="/productos.html" class="btn-small">Agregar diseño</a></article>
+      <article class="lux-card service-tile"><p class="product-meta">Cuidado</p><h2>Kits y productos post-servicio</h2><p>Aceites, limas, esmaltes y cuidados para mantener la manicure por más tiempo.</p><a href="/productos.html" class="btn-small">Comprar cuidado</a></article>
+    </section>
+
+    <section class="workflow-section mt-12">
+      <p class="badge">Copy de venta</p>
+      <h2 class="section-title mt-4">Una clienta decidida llega con más contexto.</h2>
+      <p class="mt-5 max-w-3xl text-white/85">La página evita preguntas repetidas y transforma el primer contacto en un pedido/reserva ordenado: servicio elegido, total, método de pago, comuna, horario ideal y notas del diseño.</p>
+    </section>
+  </main>
+
+  <button class="floating-cart" @click="openCart()">🛍️ <span x-text="count"></span></button>
+  <div class="drawer-backdrop" x-show="drawerOpen" x-transition.opacity @click="closeCart()"></div>
+  <aside class="cart-drawer" x-show="drawerOpen" x-transition>
+    <div class="flex items-center justify-between"><h2 class="text-2xl font-black">Mini carrito</h2><button class="btn-ghost" @click="closeCart()">Cerrar</button></div>
+    <div class="mt-5 space-y-3"><template x-for="item in miniItems" :key="item.id"><div class="mini-row"><span x-text="item.qty + ' × ' + item.nombre"></span><strong x-text="money(item.precio * item.qty)"></strong></div></template><p x-show="!miniItems.length" class="text-sm text-[color:var(--muted)]">Aún no hay productos.</p></div>
+    <div class="mt-5 flex items-center justify-between border-t border-[color:var(--line)] pt-4"><span>Total</span><strong class="price" x-text="money(miniTotal)"></strong></div>
+    <a class="btn-primary checkout-glow mt-5 w-full" href="/carrito.html">Finalizar checkout →</a>
+  </aside>
+
+  <script src="/js/api.js?v=aura-detail-20260606"></script>
+  <script src="/js/productos.js?v=aura-detail-20260606"></script>
+</body>
+</html>

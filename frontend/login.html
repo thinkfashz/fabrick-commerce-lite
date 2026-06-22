@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login admin · Aura Nails Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="/css/style.css?v=admin-login-20260607">
+  <link rel="stylesheet" href="/css/performance-overrides.css?v=admin-login-20260607">
+</head>
+<body class="login-body" x-data="{ loading:false, error: new URLSearchParams(location.search).has('error'), next: new URLSearchParams(location.search).get('next') || '/admin.html' }">
+  <div class="login-ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+  <main class="login-shell">
+    <section class="admin-login-card page-reveal">
+      <div class="login-loader-orb" aria-hidden="true"><i></i></div>
+      <p class="badge">Acceso seguro local</p>
+      <h1 class="section-title mt-4">Admin protegido.</h1>
+      <p class="hero-copy mt-4">Entra para ver KPIs y editar la operación. La sesión usa cookie HttpOnly firmada, expira en 8 horas y protege el panel con middleware.</p>
+      <div class="login-alert" x-show="error" x-cloak>Clave incorrecta. Revisa ADMIN_PASSWORD o usa la clave local definida.</div>
+      <form method="post" action="/login.html" class="login-form" @submit="loading = true">
+        <input type="hidden" name="next" :value="next">
+        <label>Clave admin
+          <input name="password" type="password" autocomplete="current-password" placeholder="ADMIN_PASSWORD" required autofocus>
+        </label>
+        <button class="btn-primary login-button" :class="loading ? 'is-loading' : ''" type="submit"><span x-text="loading ? 'Validando...' : 'Entrar al panel'"></span><i></i></button>
+      </form>
+      <div class="login-security-list">
+        <span>Middleware</span><span>HttpOnly</span><span>No-cache</span><span>Headers modernos</span>
+      </div>
+      <p class="login-note">Desarrollo local: clave por defecto <strong>fabrick-admin</strong>. Para producción define <strong>ADMIN_PASSWORD</strong> y <strong>ADMIN_SECRET</strong>.</p>
+      <a class="login-back" href="/">← Volver a la tienda</a>
+    </section>
+  </main>
+</body>
+</html>

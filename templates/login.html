@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login admin · {{ brand.name }}</title>
+  <link rel="stylesheet" href="/static/css/styles.css?v=admin-login-20260607">
+</head>
+<body class="login-body">
+  <div class="soft-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+  <main class="login-shell">
+    <section class="login-card reveal is-visible" aria-labelledby="loginTitle">
+      <div class="login-orb" aria-hidden="true"><i></i></div>
+      <p class="eyebrow">Acceso seguro local</p>
+      <h1 id="loginTitle">Admin protegido.</h1>
+      <p class="login-copy">Ingresa para editar servicios, precios y textos. La sesión usa cookie HttpOnly firmada y expira en 8 horas.</p>
+
+      {% if auth_error %}
+      <div class="security-alert" role="alert">{{ auth_error }}</div>
+      {% endif %}
+
+      <form class="login-form" method="post" action="/login.html" data-loading-form>
+        <input type="hidden" name="next" value="{{ next_url }}">
+        <label>Clave admin
+          <input name="password" type="password" autocomplete="current-password" placeholder="ADMIN_PASSWORD" required autofocus>
+        </label>
+        <button class="btn btn-primary login-submit" type="submit"><span>Entrar al panel</span><i aria-hidden="true"></i></button>
+      </form>
+
+      <div class="security-list">
+        <span>Middleware activo</span>
+        <span>Anti clickjacking</span>
+        <span>No-cache admin</span>
+        <span>Sesión 8h</span>
+      </div>
+
+      {% if default_password_enabled %}
+      <p class="login-hint">Clave local por defecto: <strong>fabrick-admin</strong>. Para producción define <strong>ADMIN_PASSWORD</strong> y <strong>ADMIN_SECRET</strong> antes de iniciar.</p>
+      {% else %}
+      <p class="login-hint">Clave tomada desde <strong>ADMIN_PASSWORD</strong>. No se muestra ni se guarda en pantalla.</p>
+      {% endif %}
+      <a class="login-back" href="/">← Volver a la tienda</a>
+    </section>
+  </main>
+  <script src="/static/js/app.js?v=admin-login-20260607"></script>
+</body>
+</html>

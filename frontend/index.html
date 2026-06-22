@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es" x-data="storePage()" x-init="init()" class="page-reveal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aura Nails Studio · Tienda, reservas y nail art premium</title>
+  <meta name="description" content="Tienda boutique para manicure, nail art, productos de cuidado y reservas por WhatsApp: carrito real, checkout serio, precios CLP y experiencia premium.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="/css/style.css?v=aura-detail-20260606">
+  <link rel="stylesheet" href="/css/performance-overrides.css?v=aura-detail-20260606">
+<script id="loader-fallback-hide">setTimeout(()=>{const el=document.querySelector('.page-loader'); if(el) el.classList.add('is-hidden');}, 1100);</script>
+</head>
+<body>
+  <div class="page-loader" x-show="loading" x-transition.opacity>
+    <div class="loader-shell" aria-live="polite">
+      <div class="loader-brand-mark">A</div>
+      <div class="loader-polish" aria-hidden="true"><span class="loader-shine"></span><span class="loader-fill"></span><span class="loader-brush"></span></div>
+      <p class="loader-brand">Aura Nails Studio</p>
+      <p class="loader-caption">Preparando tu vitrina boutique: esmaltes, agenda, carrito y checkout listo para WhatsApp</p>
+      <div class="loader-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+  <div class="animated-bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <header class="nav" :class="navOpen ? 'is-open' : ''">
+    <a href="/" class="brand" @click="closeNav()"><span class="brand-mark">A</span><span>Aura Nails Studio</span></a>
+    <button class="nav-toggle" @click="navOpen = !navOpen" :aria-expanded="navOpen.toString()" aria-controls="main-navigation" aria-label="Abrir navegación">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="main-navigation" class="nav-links" :class="navOpen ? 'is-open' : ''">
+      <a href="/" @click="closeNav()">Inicio</a>
+      <a href="/servicios.html" @click="closeNav()">Servicios</a>
+      <a href="/productos.html" @click="closeNav()">Colección</a>
+      <button class="cart-nav" @click="openCart(); closeNav()">Carrito <span x-text="count"></span></button>
+      <a href="/contacto.html" @click="closeNav()">Contacto</a>
+      <a href="/admin.html" @click="closeNav()">Admin</a>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 pb-16 pt-8">
+    <section class="hero-grid">
+      <div>
+        <p class="badge">✦ Aura skin · manicure · nail art · checkout real</p>
+        <h1 class="hero-title mt-5">Aura Nails Studio: <em>manicure boutique con carrito, agenda y estilo</em>.</h1>
+        <p class="hero-copy mt-6 max-w-2xl">Aura Nails Studio organiza una vitrina premium, servicios claros, productos de cuidado, carrito funcional y checkout con resumen para WhatsApp. La clienta no solo mira: explora tonos, agrega productos, agenda y confirma.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn-primary checkout-glow" href="/productos.html">Explorar colección →</a>
+          <button class="btn-secondary" @click="openCart()">Ver mini carrito</button>
+        </div>
+        <div class="stats mt-8 max-w-2xl">
+          <div class="metric"><strong>CLP</strong><span>precios claros para servicios, esmaltes y kits de cuidado</span></div>
+          <div class="metric"><strong>WhatsApp</strong><span>resumen preparado para confirmar reserva y pago sin desorden</span></div>
+          <div class="metric"><strong>Aura</strong><span>marca más limpia, navegación ordenada y microinteracciones boutique</span></div>
+        </div>
+      </div>
+      <div class="lux-card hero-visual interactive-studio" :style="`--polish-active:${polishColor}`">
+        <div class="orbit one"></div>
+        <div class="orbit two"></div>
+        <button class="polish-bottle interactive" :class="logoOpen ? 'open pouring' : ''" @click="togglePolish()" aria-label="Destapar y simular esmalte">
+          <span class="cap"></span>
+          <span class="shine"></span>
+          <span class="drop"></span>
+          <span class="brush-stroke"></span>
+        </button>
+        <div class="studio-label top">elige tono</div>
+        <div class="studio-label bottom">pinta · agenda · confirma</div>
+        <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="nail-studio">
+          <button class="nail nail-one" :style="`--nail:${nailColor}`" @click="cycleNailColor()" aria-label="Cambiar color de uña 1"></button>
+          <button class="nail nail-two" :style="`--nail:${nailColorAlt}`" @click="cycleAltColor()" aria-label="Cambiar color de uña 2"></button>
+          <button class="nail nail-three" :style="`--nail:${polishColor}`" @click="randomizeLook()" aria-label="Cambiar look completo"></button>
+        </div>
+        <div class="color-controls">
+          <span>Prueba tonos:</span>
+          <input type="color" x-model="polishColor" aria-label="Color del esmalte">
+          <input type="color" x-model="nailColor" aria-label="Color de uñas">
+          <button class="btn-small" @click="randomizeLook()">Cambiar look</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="value-section mt-16">
+      <div class="copy-panel copy-panel-main">
+        <p class="badge">Copywriting comercial</p>
+        <h2 class="section-title mt-4">Organización clara: mirar, elegir, reservar y confirmar.</h2>
+        <p class="hero-copy mt-5">El diseño habla con una terminología más propia de la marca Aura: colección, tonos, nail art, agenda, cuidado y confirmación. Cada bloque guía a la clienta desde mirar estilos hasta dejar un pedido serio con entrega, pago y WhatsApp listo.</p>
+      </div>
+      <div class="pain-grid mt-6">
+        <article class="pain-card headache">
+          <span>Dolor actual</span>
+          <h3>Consultas sueltas y sin contexto</h3>
+          <p>Preguntas repetidas por precios, diseños, disponibilidad, dirección, despacho y formas de pago antes de que la clienta decida.</p>
+        </article>
+        <article class="pain-card benefit">
+          <span>Con la app</span>
+          <h3>Link con carrito y checkout</h3>
+          <p>Servicios, packs, fotos, precios CLP, productos extra y resumen listo para enviar por WhatsApp.</p>
+        </article>
+        <article class="pain-card upgrade">
+          <span>Resultado</span>
+          <h3>Más identidad frente a la competencia</h3>
+          <p>En vez de depender solo de redes sociales, el atelier tiene una tienda propia con estética, proceso y venta cruzada.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-16 offer-grid">
+      <div class="lux-card offer-card">
+        <p class="badge">Beneficios para el atelier</p>
+        <ul class="check-list mt-5">
+          <li>Reduce el desorden de mensajes y centraliza la información clave.</li>
+          <li>Muestra fotos reales de trabajos, esmaltes, kits y servicios.</li>
+          <li>Permite vender manicure, pedicure, nail art, esmaltes y cuidado de uñas juntos.</li>
+          <li>Genera pedidos preparados para WhatsApp con total, entrega y pago.</li>
+          <li>Da una imagen premium sin usar plataformas pesadas ni difíciles de editar.</li>
+        </ul>
+      </div>
+      <div class="lux-card offer-card">
+        <p class="badge">Ventajas para la clienta</p>
+        <ul class="check-list mt-5">
+          <li>Puede mirar precios, estilos y productos antes de escribir.</li>
+          <li>Entiende qué incluye cada servicio y qué complemento puede agregar.</li>
+          <li>Compra esmaltes o kits junto con su reserva.</li>
+          <li>Siente más seguridad porque ve una marca cuidada y ordenada.</li>
+          <li>Ahorra tiempo: menos preguntas, más decisión.</li>
+        </ul>
+      </div>
+      <div class="lux-card offer-card caution">
+        <p class="badge">Desventajas si no se digitaliza</p>
+        <ul class="check-list mt-5 negative">
+          <li>Se pierden clientas por demoras al responder.</li>
+          <li>Las fotos quedan repartidas en chats o historias que desaparecen.</li>
+          <li>Es difícil vender productos extra si no están visibles.</li>
+          <li>La agenda se vuelve manual, confusa y fácil de duplicar.</li>
+          <li>El servicio parece menos profesional aunque el trabajo sea excelente.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="workflow-section mt-16">
+      <div>
+        <p class="badge">Flujo de trabajo mejorado</p>
+        <h2 class="section-title mt-4">De “¿tienes hora?” a un checkout preparado.</h2>
+      </div>
+      <div class="workflow-steps mt-7">
+        <div><strong>1</strong><span>La clienta entra al link y ve estilos, fotos, servicios y productos.</span></div>
+        <div><strong>2</strong><span>Elige manicure, pedicure, nail art o esmaltes de cuidado.</span></div>
+        <div><strong>3</strong><span>Agrega al carrito y deja nombre, WhatsApp, dirección/entrega y pago.</span></div>
+        <div><strong>4</strong><span>Recibes un resumen claro para confirmar hora, disponibilidad y cierre.</span></div>
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="badge">Selección curada</p>
+          <h2 class="section-title mt-4">Colección destacada con imágenes libres</h2>
+        </div>
+        <a class="btn-secondary" href="/productos.html">Ver todos</a>
+      </div>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <template x-for="p in destacados" :key="p.id">
+          <article class="product-card product-tap" @click="openDetails(p)" tabindex="0" @keydown.enter="openDetails(p)" role="button" aria-label="Ver detalle del producto">
+            <div class="product-image real"><img :src="p.imagen" :alt="p.nombre" loading="lazy"><span class="image-credit">Imagen referencial libre</span></div>
+            <p class="product-meta mt-4" x-text="p.categoria"></p>
+            <h3 class="mt-2 text-xl font-black" x-text="p.nombre"></h3>
+            <p class="mt-2 min-h-14 text-sm leading-6 text-[color:var(--muted)]" x-text="p.descripcion"></p>
+            <div class="mt-5 flex items-center justify-between gap-2"><strong class="price" x-text="money(p.precio)"></strong><div class="flex gap-2"><button class="btn-secondary detail-btn press-motion" @click.stop="openDetails(p)">Detalle</button><button class="btn-small press-motion" @click.stop="addToCart(p)">Agregar</button></div></div>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <footer class="site-footer mt-16">
+      <strong>Aura Nails Studio</strong>
+      <span>© 2026 · Tienda/vitrina boutique para manicure, pedicure, nail art, esmaltes y productos de cuidado.</span>
+      <span>Diseñada para llamar la atención, elevar el ticket y convertir consultas en reservas preparadas por WhatsApp.</span>
+    </footer>
+  </main>
+
+  <button class="floating-cart" @click="openCart()">🛍️ <span x-text="count"></span></button>
+  <div class="drawer-backdrop" x-show="drawerOpen" x-transition.opacity @click="closeCart()"></div>
+  <aside class="cart-drawer" x-show="drawerOpen" x-transition>
+    <div class="flex items-center justify-between"><h2 class="text-2xl font-black">Mini carrito</h2><button class="btn-ghost" @click="closeCart()">Cerrar</button></div>
+    <div class="mt-5 space-y-3"><template x-for="item in miniItems" :key="item.id"><div class="mini-row"><span x-text="item.qty + ' × ' + item.nombre"></span><strong x-text="money(item.precio * item.qty)"></strong></div></template><p x-show="!miniItems.length" class="text-sm text-[color:var(--muted)]">Aún no hay productos.</p></div>
+    <div class="mt-5 flex items-center justify-between border-t border-[color:var(--line)] pt-4"><span>Total</span><strong class="price" x-text="money(miniTotal)"></strong></div>
+    <a class="btn-primary checkout-glow mt-5 w-full" href="/carrito.html">Finalizar checkout →</a>
+  </aside>
+
+
+  <div class="drawer-backdrop detail-backdrop" x-show="detailOpen" x-transition.opacity @click="closeDetails()"></div>
+  <section class="product-detail-modal" x-show="detailOpen" x-transition.opacity role="dialog" aria-modal="true" aria-label="Detalle del producto">
+    <template x-if="selectedProduct">
+      <div>
+        <div class="detail-hero">
+          <img :src="selectedProduct.imagen" :alt="selectedProduct.nombre">
+          <button class="detail-close" @click="closeDetails()" aria-label="Cerrar detalle">×</button>
+        </div>
+        <div class="detail-body">
+          <p class="product-meta" x-text="selectedProduct.categoria"></p>
+          <h2 x-text="selectedProduct.nombre"></h2>
+          <p class="detail-tone" x-text="selectedProduct.tono"></p>
+          <p class="detail-copy" x-text="selectedProduct.descripcion"></p>
+          <div class="detail-grid">
+            <div><span>Precio</span><strong x-text="money(selectedProduct.precio)"></strong></div>
+            <div><span>Stock/agenda</span><strong x-text="selectedProduct.stock + ' cupos' "></strong></div>
+          </div>
+          <div class="detail-includes">
+            <h3>Qué trae / incluye</h3>
+            <ul><template x-for="line in selectedIncludes" :key="line"><li x-text="line"></li></template></ul>
+          </div>
+          <div class="detail-actions">
+            <button class="btn-secondary press-motion" @click="closeDetails()">Seguir mirando</button>
+            <button class="btn-primary checkout-glow press-motion" @click="addSelectedToCart()">Agregar y animar →</button>
+          </div>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <div class="toast" x-show="toast" x-transition x-text="toast"></div>
+  <script src="/js/api.js?v=aura-detail-20260606"></script>
+  <script src="/js/productos.js?v=aura-detail-20260606"></script>
+</body>
+</html>

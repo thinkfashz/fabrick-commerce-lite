@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#bd2f66">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <title>{{ page_title }} · {{ brand.name }}</title>
+  <meta name="description" content="{{ page_description }}">
+  <link rel="stylesheet" href="/static/css/styles.css?v=dharynails-v6">
+</head>
+<body class="standalone-page" data-whatsapp="{{ whatsapp_number }}" data-whatsapp-base="{{ whatsapp_base }}" data-whatsapp-ready="{{ 'true' if whatsapp_ready else 'false' }}">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="soft-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="topbar app-shell">
+    <a class="brand" href="/"><span class="brand__mark">D</span><span><strong>{{ brand.name }}</strong><small>{{ brand.city }}</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="/servicios">Servicios</a><a href="/agenda">Agenda</a><a href="/productos">Productos</a><a href="/cursos">Cursos</a><a href="/contacto">Contacto</a><a href="/admin.html">Admin</a>
+    </nav>
+    <button class="cart-nav" id="cartNav" type="button" aria-controls="carrito" aria-expanded="false"><span class="cart-nav__icon">🛍</span><span class="cart-nav__label">Bolsa</span><strong id="cartCountTop" aria-label="Productos en carrito">0</strong></button>
+  </header>
+
+  <main class="page-main" id="contenido">
+    <section class="page-hero section-pad compact">
+      <p class="eyebrow">{{ page_kicker }}</p>
+      <h1>{{ page_title }}</h1>
+      <p class="lead">{{ page_lead }}</p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="/agenda">Agendar ahora</a>
+        <a class="btn btn-whatsapp" href="{{ whatsapp_base }}?text=Hola%20Dharynails%2C%20quiero%20agendar%20una%20hora." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-soft" href="{{ brand.instagram_url }}" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+
+    {% if page_id == 'servicios' %}
+    <section class="section-pad compact" id="servicios"><div class="section-head reveal"><p class="eyebrow">Servicios y precios</p><h2>Servicios completos con precio claro.</h2><p>Elige el servicio y agenda directo por WhatsApp.</p><input class="filter-input" name="q" placeholder="Filtrar servicios..." hx-get="/api/services" hx-trigger="input changed delay:250ms" hx-target="#servicesList"></div><div class="cards service-grid page-grid" id="servicesList" hx-get="/api/services" hx-trigger="load" hx-target="#servicesList">{% for service in services %}<article class="service-card reveal"><div class="service-card__image"><img src="{{ service.image }}" alt="{{ service.name }}" loading="lazy"></div><div class="service-card__body"><span class="pill">{{ service.badge }}</span><h3>{{ service.name }}</h3><p>{{ service.description }}</p><div class="price-line"><strong>{{ service.price_label }}</strong><small>{{ service.duration }}</small></div><div class="card-actions"><a class="btn btn-small" href="/agenda" data-service-jump="{{ service.name }}">Reservar</a><a class="btn btn-mini-wa" href="{{ whatsapp_base }}?text=Hola%20Dharynails%2C%20quiero%20consultar%20por%20{{ service.name|urlencode }}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>{% endfor %}</div></section>
+    {% elif page_id == 'agenda' %}
+    <section class="section-pad reservation" id="agenda"><div class="panel reveal"><p class="eyebrow">Agenda privada</p><h2>Reserva con fecha, hora y detalle.</h2><p>Completa tus datos. Se guarda localmente y prepara el mensaje de WhatsApp.</p></div><form class="booking reveal" id="bookingForm" hx-post="/api/bookings" hx-target="#bookingSummary" hx-swap="innerHTML"><label>Servicio<select name="service" id="serviceSelect" required>{% for service in services %}<option value="{{ service.name }}">{{ service.name }} · {{ service.price_label }}</option>{% endfor %}</select></label><label>Fecha<input type="date" name="date" id="dateInput" required></label><fieldset class="time-field"><legend>Bloque horario</legend><div class="time-grid" id="timeGrid"><button type="button" data-time="10:00">10:00</button><button type="button" data-time="11:00">11:00</button><button type="button" data-time="12:00">12:00</button><button type="button" data-time="14:00">14:00</button><button type="button" data-time="15:00">15:00</button><button type="button" data-time="16:00">16:00</button><button type="button" data-time="17:00">17:00</button><button type="button" data-time="18:00">18:00</button></div><input type="hidden" name="time" id="timeInput" required></fieldset><label>Nombre<input name="name" required minlength="2" placeholder="Tu nombre"></label><label>Teléfono<input name="phone" required minlength="5" placeholder="+56 9..."></label><label>Comentario<textarea name="notes" id="notesInput" rows="3" placeholder="Diseño, retiro, color, dudas..."></textarea></label><button class="btn btn-primary" type="submit">Guardar y preparar WhatsApp</button><a class="whatsapp-link" id="whatsappLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a><div id="bookingSummary" class="booking-summary" hx-get="/api/business" hx-trigger="load" hx-target="#bookingSummary"></div></form></section>
+    {% elif page_id == 'productos' %}
+    <section class="section-pad compact" id="productos"><div class="section-head reveal"><p class="eyebrow">Productos</p><h2>Carrito liviano sin sobreponer la pantalla.</h2><p>Agrega productos y revisa el carrito arriba, dentro de la barra.</p><input class="filter-input" name="q" placeholder="Filtrar productos..." hx-get="/api/products" hx-trigger="input changed delay:250ms" hx-target="#productsList"></div><div class="product-row page-grid" id="productsList" hx-get="/api/products" hx-trigger="load" hx-target="#productsList">{% for product in products %}<article class="product-card reveal"><h3>{{ product.name }}</h3><p>{{ product.description }}</p><strong>{{ product.price_label }}</strong><small>Stock: {{ product.stock|default('consultar') }}</small><button class="btn btn-small add-btn" data-id="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.price }}" data-price-label="{{ product.price_label }}">Agregar al carrito</button></article>{% endfor %}</div></section>
+    {% elif page_id == 'cursos' %}
+    <section class="section-pad compact" id="cursos"><div class="section-head reveal"><p class="eyebrow">Cursos</p><h2>Formación para técnicas profesionales.</h2><p>Consulta cupos, nivel y modalidad por WhatsApp.</p></div><div class="course-grid page-grid">{% for course in courses %}<article class="course-card reveal"><span class="pill">{{ course.spots }}</span><h3>{{ course.name }}</h3><p>{{ course.description }}</p><a class="btn btn-small" href="{{ whatsapp_base }}?text=Hola%20Dharynails%2C%20quiero%20informaci%C3%B3n%20sobre%20{{ course.name|urlencode }}." target="_blank" rel="noopener">Consultar por WhatsApp</a></article>{% endfor %}</div></section>
+    {% elif page_id == 'contacto' %}
+    <section class="section-pad contact" id="contacto"><div class="panel reveal"><p class="eyebrow">Contacto directo</p><h2>{{ brand.name }}</h2><p>{{ brand.address }}</p><p>{{ brand.hours }}</p>{% if not whatsapp_ready %}<p class="config-note">WhatsApp abre el selector con mensaje listo. Configura el número real desde el admin para chat directo.</p>{% endif %}<div class="hero__actions"><a class="btn btn-primary" href="{{ whatsapp_base }}?text=Hola%20Dharynails%2C%20quiero%20agendar%20una%20hora." target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-soft" href="{{ brand.instagram_url }}" target="_blank" rel="noopener">Instagram</a><a class="btn btn-soft" href="{{ brand.maps_url }}" target="_blank" rel="noopener">Cómo llegar</a></div></div><div class="trust-grid"><article><strong>{{ brand.followers }}</strong><span>Seguidores</span></article><article><strong>{{ brand.google_rating }} ★</strong><span>{{ brand.google_reviews }} opiniones</span></article></div></section>
+    {% endif %}
+
+    <aside class="cart-panel" id="carrito" aria-live="polite"><div class="cart-panel__head"><div><strong>Tu bolsa</strong><span class="cart-status" id="cartCount">Vacía</span></div><button type="button" class="cart-close" id="cartClose" aria-label="Cerrar carrito">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-total"><span>Total estimado</span><strong id="cartTotal">$0</strong></div><a class="btn btn-primary dock-whatsapp" href="/agenda">Reservar servicio</a><button class="btn btn-soft" id="sendProducts">Enviar pedido</button><button class="btn btn-soft" id="clearCart">Vaciar bolsa</button></aside>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal"><a href="/" data-tab="/"><span class="tab-icon">⌂</span><span>Inicio</span></a><a href="/servicios" data-tab="/servicios"><span class="tab-icon">✦</span><span>Servicios</span></a><a href="/agenda" data-tab="/agenda"><span class="tab-icon">◷</span><span>Agenda</span></a><a href="/productos" data-tab="/productos"><span class="tab-icon">◈</span><span>Tienda</span></a><a href="/contacto" data-tab="/contacto"><span class="tab-icon">☎</span><span>Contacto</span></a></nav>
+  <footer class="footer"><strong>{{ brand.name }}</strong><span>{{ brand.tagline }}</span></footer>
+  <script src="/static/js/htmx-lite.js?v=dharynails-v2"></script>
+  <script src="/static/js/app.js?v=dharynails-v6"></script>
+</body>
+</html>

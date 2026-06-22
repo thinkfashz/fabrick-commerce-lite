@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" x-data="cartPage()" x-init="init()" class="page-reveal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout real · Aura Nails Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="/css/style.css?v=aura-detail-20260606">
+  <link rel="stylesheet" href="/css/performance-overrides.css?v=aura-detail-20260606">
+</head>
+<body>
+  <header class="nav" :class="navOpen ? 'is-open' : ''">
+    <a href="/" class="brand" @click="closeNav()"><span class="brand-mark">A</span><span>Aura Nails Studio</span></a>
+    <button class="nav-toggle" @click="navOpen = !navOpen" :aria-expanded="navOpen.toString()" aria-controls="main-navigation" aria-label="Abrir navegación"><span></span><span></span><span></span></button>
+    <nav id="main-navigation" class="nav-links" :class="navOpen ? 'is-open' : ''"><a href="/" @click="closeNav()">Inicio</a><a href="/servicios.html" @click="closeNav()">Servicios</a><a href="/productos.html" @click="closeNav()">Colección</a><a href="/contacto.html" @click="closeNav()">Contacto</a><a href="/admin.html" @click="closeNav()">Admin</a></nav>
+  </header>
+
+  <main class="mx-auto grid max-w-6xl gap-6 px-5 pb-16 pt-8 lg:grid-cols-[1fr_26rem]">
+    <section>
+      <p class="badge">Checkout real</p>
+      <h1 class="section-title mt-4">Tu selección</h1>
+      <p class="hero-copy mt-4">Ajusta cantidades y confirma un pedido con nombre, WhatsApp, dirección, entrega, pago y mensaje listo para enviar por WhatsApp.</p>
+      <div class="mt-8 space-y-3">
+        <template x-for="item in items" :key="item.id">
+          <article class="cart-row">
+            <img class="cart-thumb" :src="item.imagen" :alt="item.nombre">
+            <div>
+              <p class="product-meta" x-text="item.categoria"></p>
+              <h2 class="mt-1 text-lg font-black" x-text="item.nombre"></h2>
+              <p class="mt-1 text-sm text-[color:var(--muted)]" x-text="item.tono"></p>
+              <button class="btn-ghost mt-2" @click="remove(item)">Eliminar</button>
+            </div>
+            <div class="text-right">
+              <strong class="price" x-text="money(subtotal(item))"></strong>
+              <div class="qty-control mt-3"><button @click="decrement(item)">−</button><span x-text="item.qty"></span><button @click="increment(item)">+</button></div>
+            </div>
+          </article>
+        </template>
+        <div x-show="!items.length" class="summary-card p-6 text-[color:var(--muted)]">Tu carrito está vacío. Agrega esmaltes, kits o servicios desde la colección.</div>
+      </div>
+    </section>
+
+    <aside class="summary-card h-fit p-5">
+      <h2 class="text-2xl font-black">Confirmar pedido</h2>
+      <form class="mt-5 grid gap-3" @submit.prevent="checkout()">
+        <input class="input" x-model="cliente_nombre" placeholder="Nombre completo" required minlength="2">
+        <input class="input" x-model="whatsapp" placeholder="WhatsApp: +56 9 1234 5678" required minlength="5">
+        <input class="input" x-model="comuna" placeholder="Comuna / sector" required>
+        <input class="input" x-model="fecha_reserva" placeholder="Fecha u horario ideal para reservar" required>
+        <textarea class="input min-h-24" x-model="direccion" placeholder="Dirección, referencia o punto de retiro" required></textarea>
+        <select class="input" x-model="metodo_entrega" required>
+          <option>Retiro en studio</option>
+          <option>Despacho a domicilio</option>
+          <option>Agenda de servicio en salón</option>
+        </select>
+        <select class="input" x-model="metodo_pago" required>
+          <option>Transferencia bancaria</option>
+          <option>Webpay / tarjeta</option>
+          <option>Efectivo al retirar</option>
+          <option>Pago al reservar servicio</option>
+        </select>
+        <textarea class="input min-h-20" x-model="notas" placeholder="Notas: diseño, largo, color, alergias, retiro o detalles del servicio"></textarea>
+        <div class="my-2 flex items-center justify-between border-t border-[color:var(--line)] pt-4 text-lg"><span>Total</span><strong class="price" x-text="money(total())"></strong></div>
+        <button class="btn-primary checkout-glow press-motion w-full" :class="isSubmitting ? 'is-sending' : ''" type="submit" :disabled="isSubmitting"><span x-text="isSubmitting ? 'Enviando pedido…' : 'Confirmar checkout →'"></span></button>
+        <a class="btn-whatsapp w-full" x-show="whatsappUrl" :href="whatsappUrl" target="_blank" rel="noopener">Enviar resumen por WhatsApp</a>
+        <p class="text-sm leading-6 text-[color:var(--rose-dark)]" x-text="mensaje"></p>
+      </form>
+    </aside>
+  </main>
+
+  <script src="/js/api.js?v=aura-detail-20260606"></script>
+  <script src="/js/productos.js?v=aura-detail-20260606"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" x-data="cartSummary()" x-init="refreshCart(); window.addEventListener('cart-updated', () => refreshCart())" class="page-reveal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto · Aura Nails Studio</title>
+  <meta name="description" content="Contacto y pasos para confirmar una reserva o pedido en Aura Nails Studio.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="/css/style.css?v=aura-detail-20260606">
+  <link rel="stylesheet" href="/css/performance-overrides.css?v=aura-detail-20260606">
+</head>
+<body>
+  <header class="nav">
+    <a href="/" class="brand"><span class="brand-mark">A</span><span>Aura Nails Studio</span></a>
+    <nav id="main-navigation" class="nav-links is-static"><a href="/">Inicio</a><a href="/servicios.html">Servicios</a><a href="/productos.html">Colección</a><a href="/carrito.html">Checkout</a><a href="/admin.html">Admin</a></nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 pb-16 pt-8">
+    <section class="split-hero">
+      <div>
+        <p class="badge">Contacto y confirmación</p>
+        <h1 class="section-title mt-4">Todo termina en un WhatsApp ordenado, no en una conversación perdida.</h1>
+        <p class="hero-copy mt-5 max-w-2xl">La clienta elige, completa el checkout y recibe un botón para enviar el resumen. Tú recibes nombre, WhatsApp, comuna, horario ideal, método de entrega, pago, notas de diseño y total.</p>
+        <div class="mt-7 flex flex-wrap gap-3"><a href="/productos.html" class="btn-primary">Armar pedido</a><a href="/carrito.html" class="btn-secondary">Revisar checkout</a></div>
+      </div>
+      <div class="lux-card contact-card">
+        <p class="badge">Resumen que llega</p>
+        <div class="receipt mt-5">
+          <strong>Aura Nails Studio</strong>
+          <span>• Nombre y WhatsApp</span>
+          <span>• Servicio, esmalte o kit elegido</span>
+          <span>• Comuna, horario ideal y notas</span>
+          <span>• Total CLP y método de pago</span>
+          <span>• Link listo para confirmar</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12 grid gap-4 md:grid-cols-3">
+      <article class="pain-card benefit"><span>Paso 1</span><h3>Mirar colección</h3><p>Servicios, nail art, esmaltes y kits con precio y descripción clara.</p></article>
+      <article class="pain-card upgrade"><span>Paso 2</span><h3>Completar checkout</h3><p>Datos serios: nombre, WhatsApp, comuna, entrega, pago, horario y notas.</p></article>
+      <article class="pain-card headache"><span>Paso 3</span><h3>Confirmar por WhatsApp</h3><p>El mensaje llega ordenado para cerrar disponibilidad, transferencia o retiro.</p></article>
+    </section>
+  </main>
+
+  <script src="/js/api.js?v=aura-detail-20260606"></script>
+  <script src="/js/productos.js?v=aura-detail-20260606"></script>
+</body>
+</html>

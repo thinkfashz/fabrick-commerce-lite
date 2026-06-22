@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" x-data="adminPage()" x-init="init()" class="page-reveal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Aura Nails Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="/css/style.css?v=aura-detail-20260606">
+  <link rel="stylesheet" href="/css/performance-overrides.css?v=aura-detail-20260606">
+</head>
+<body>
+  <header class="nav" :class="navOpen ? 'is-open' : ''">
+    <a href="/" class="brand" @click="closeNav()"><span class="brand-mark">A</span><span>Aura Nails Studio</span></a>
+    <button class="nav-toggle" @click="navOpen = !navOpen" :aria-expanded="navOpen.toString()" aria-controls="main-navigation" aria-label="Abrir navegación"><span></span><span></span><span></span></button>
+    <nav id="main-navigation" class="nav-links" :class="navOpen ? 'is-open' : ''"><a href="/" @click="closeNav()">Inicio</a><a href="/servicios.html" @click="closeNav()">Servicios</a><a href="/productos.html" @click="closeNav()">Colección</a><a href="/carrito.html" @click="closeNav()">Carrito</a><a href="/contacto.html" @click="closeNav()">Contacto</a><form class="logout-form" method="post" action="/logout"><button type="submit">Cerrar sesión</button></form></nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 pb-16 pt-8">
+    <p class="badge">Panel seguro</p>
+    <h1 class="section-title mt-4">Operación del studio protegida</h1>
+    <p class="hero-copy mt-4 max-w-3xl">Dashboard liviano con login, middleware y seguridad moderna para ventas del día, pedidos, productos activos y stock bajo.</p>
+
+    <section class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="kpi-card"><span>Ventas del día</span><strong x-text="money(resumen.ventas_dia)"></strong><small x-text="resumen.modo === 'demo' ? 'Demo hasta conectar PocketBase' : 'Desde PocketBase'"></small></div>
+      <div class="kpi-card"><span>Pedidos</span><strong x-text="resumen.pedidos_dia"></strong><small>Hoy</small></div>
+      <div class="kpi-card"><span>Productos activos</span><strong x-text="resumen.productos_activos"></strong><small>Catálogo visible</small></div>
+      <div class="kpi-card warn"><span>Stock bajo</span><strong x-text="resumen.stock_bajo"></strong><small>Requieren reposición</small></div>
+    </section>
+
+    <section class="admin-security-strip mt-8">
+      <div class="metric"><strong>Login</strong><span>Clave por ADMIN_PASSWORD y cookie HttpOnly</span></div>
+      <div class="metric"><strong>Middleware</strong><span>Bloquea /admin.html y /api/admin/* sin sesión</span></div>
+      <div class="metric"><strong>Headers</strong><span>DENY, nosniff, same-origin y no-store</span></div>
+      <div class="metric"><strong>Carga UX</strong><span>Login animado, loader y sesión de 8 horas</span></div>
+    </section>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <a class="admin-tile" href="http://127.0.0.1:8090/_/"><span class="badge">PocketBase</span><strong>Admin de datos</strong><small>Productos, pedidos, imágenes y roles.</small></a>
+      <a class="admin-tile" href="/api/health"><span class="badge">FastAPI</span><strong>Estado API</strong><small>Verifica conexión y PocketBase.</small></a>
+      <a class="admin-tile" href="/productos.html"><span class="badge">Tienda</span><strong>Vista pública</strong><small>Catálogo premium y carrito.</small></a>
+    </div>
+
+    <section class="mt-8 grid gap-4 lg:grid-cols-[1fr_1fr]">
+      <div class="summary-card p-6">
+        <h2 class="text-2xl font-black">Stock bajo</h2>
+        <div class="mt-4 space-y-3">
+          <template x-for="p in resumen.stock_bajo_items" :key="p.id">
+            <div class="stock-row"><img :src="p.imagen" :alt="p.nombre"><div><strong x-text="p.nombre"></strong><small x-text="p.categoria"></small></div><span x-text="p.stock + ' uds.'"></span></div>
+          </template>
+        </div>
+      </div>
+      <div class="summary-card p-6">
+        <h2 class="text-2xl font-black">Productos activos</h2>
+        <div class="mt-4 space-y-3">
+          <template x-for="p in productos.slice(0,4)" :key="p.id">
+            <div class="stock-row"><img :src="p.imagen" :alt="p.nombre"><div><strong x-text="p.nombre"></strong><small x-text="money(p.precio)"></small></div><span x-text="p.badge"></span></div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-card mt-8 p-6">
+      <h2 class="text-2xl font-black">Colecciones sugeridas</h2>
+      <div class="mt-4 grid gap-3 md:grid-cols-2">
+        <div class="metric"><strong>productos</strong><span>nombre, categoría, descripción, precio CLP, stock, imagen, activo, tono, badge</span></div>
+        <div class="metric"><strong>pedidos</strong><span>cliente_nombre, whatsapp, dirección, entrega, pago, items, total, estado</span></div>
+        <div class="metric"><strong>categorias</strong><span>esmaltes premium, cuidado, limpieza, servicios</span></div>
+        <div class="metric"><strong>roles</strong><span>admin, ventas, estilista</span></div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api.js?v=aura-detail-20260606"></script>
+  <script src="/js/productos.js?v=aura-detail-20260606"></script>
+</body>
+</html>
